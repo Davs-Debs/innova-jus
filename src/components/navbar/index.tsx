@@ -4,6 +4,8 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 
+const PAINEL_URL = "https://painel.innovajusprecatorios.com.br/";
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -36,7 +38,7 @@ export default function Navbar() {
   /></Link>
 
 
-        <ul className="hidden md:flex space-x-8 text-sm font-medium text-gray-800">
+        <ul className="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-800">
           <motion.li
               whileHover={{ scale: 1.1, color: "#15803d" }}
               transition={{ duration: 0.2 }}
@@ -66,6 +68,14 @@ export default function Navbar() {
             <Link href={"#contato"}> CONTATO</Link>
 
           </motion.li>
+          <li>
+            <a
+              href={PAINEL_URL}
+              className="inline-block bg-[#249261] text-white rounded-sm px-6 py-2 hover:bg-green-700 transition-colors"
+            >
+              LOGIN
+            </a>
+          </li>
         </ul>
 
         <motion.button
@@ -103,6 +113,14 @@ export default function Navbar() {
                   </Link>
                 </motion.li>
               ))}
+              <li>
+                <a
+                  href={PAINEL_URL}
+                  className="inline-block bg-[#249261] text-white rounded-sm px-6 py-2 hover:bg-green-700 transition-colors"
+                >
+                  LOGIN
+                </a>
+              </li>
             </ul>
           </motion.div>
         )}
